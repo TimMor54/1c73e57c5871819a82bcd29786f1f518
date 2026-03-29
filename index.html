@@ -1,0 +1,714 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Геохронология (6)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1c73e57c-5871-819a-82bc-d29786f1f518" class="page sans"><header><img class="page-cover-image" src="1679093964_vsegda-pomnim-com-p-okamenelosti-morskie-foto-43.jpg" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><img class="icon" src="tropical-holiday.svg"/></div><h1 class="page-title" dir="auto">Геохронология (6)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8167-b96e-c8c439f70846" class=""><strong><span style="border-bottom:0.05em solid">Геохронология </span></strong>- наука об историческом развитии Земли, формировании облика земной поверхности, развитии жизни на ней.</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-81ba-9ec0-c34fc2a54fd2" class="">Геохронология фанерозоя</h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81b2-bfde-cb46824bc387" class=""><strong><span style="border-bottom:0.05em solid">Кембрийский взрыв</span></strong> - момент, произошедший около 538.8 млн лет назад, в который в палеонтологической летописи появилось сразу много новых типов животных (в частности, хордовые). В отложениях предшествующих этому времен остатки животных встречаются гораздо реже.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8187-ab8e-fca6b1b8dc7a" class=""><strong><span style="border-bottom:0.05em solid">Фанерозойский эон (фанерозой)</span></strong>- период истории Земли, начавшийся после Кембрийского взрыва. Именно он представляет наибольший интерес с точки зрения геохронологии. </p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a5-aac6-cf2e3674c836" class="">Фанерозой подразделяется на три <strong><span style="border-bottom:0.05em solid">эры </span></strong>- Палеозой, Мезозой и Кайнозой</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-812f-be7f-deff34059670" class="">Эры в свою очередь подразделяются на <strong><span style="border-bottom:0.05em solid">периоды</span></strong>, а периоды - на <strong><span style="border-bottom:0.05em solid">эпохи</span></strong>. Есть и более мелкое деление, но в такие дебри мы лезть уже не будем.</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81f5-9b85-e0fb269d3377" class="image" style="text-align:left"><a href="Untitled.png"><img style="width:480px" src="Untitled.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8146-8762-c9e64e9389f0" class="">Мы с вами живем в Голоценовую эпоху Четвертичного периода (его еще называют Антропоген) Кайнозойской эры.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c7-b46f-cbdb06ef47d9" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81be-9b6d-cac7dc715d0b" class="">Ниже представлена геохронология фанерозоя в виде таблицы, в которой описан облик земли и основные события в каждый из периодов, а также примерное время их начала и окончания.</p></div><div style="display:contents" dir="ltr"><table id="1c73e57c-5871-8122-8bf5-d3c5bec431d1" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8142-bd61-eb5680fb38f2"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Период (в скобках - эпоха)</th><th id="yhdL" class="simple-table-header-color simple-table-header" style="width:92.00000762939453px">Эра</th><th id="j||N" class="simple-table-header-color simple-table-header" style="width:141.25001525878906px">Время начала и окончания периода (млн. лет назад)</th><th id="K`{r" class="simple-table-header-color simple-table-header" style="width:206.7053680419922px">Облик Земли и горообразование</th><th id="V;Fz" class="simple-table-header-color simple-table-header" style="width:327.00001525878906px">Важнейшие события</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81c1-9746-f7723c2d37bb"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Кембрий</th><td id="yhdL" class="" style="width:92.00000762939453px">Палеозой</td><td id="j||N" class="" style="width:141.25001525878906px">540-485 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">-</td><td id="V;Fz" class="" style="width:327.00001525878906px">Кембрийский взрыв. Конец байкальской складчатости.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-814a-b26f-df8b69eafd96"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Ордовик</th><td id="yhdL" class="" style="width:92.00000762939453px">Палеозой</td><td id="j||N" class="" style="width:141.25001525878906px">485-440 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">-</td><td id="V;Fz" class="" style="width:327.00001525878906px">Начинает формироваться озоновый экран. Богатая морская жизнь. Конец ознаменован Ордовико-Силурийским вымиранием</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8133-a481-d02f9f8b8398"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Силур</th><td id="yhdL" class="" style="width:92.00000762939453px">Палеозой</td><td id="j||N" class="" style="width:141.25001525878906px">440-420 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">Континенты: Лаврентия, Балтика, Сибирь (Ангарида), Гондвана. Океаны: Панталасса, Япетус, Реикум, Прототетис.<br/>Каледонская складчатость </td><td id="V;Fz" class="" style="width:327.00001525878906px">Выход жизни на сушу. Образуются современные запасы железных руд, золота, медных, марганцевых руд, фосфоритов, баритов.  </td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8136-bc9b-fab54c63d8c0"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Девон</th><td id="yhdL" class="" style="width:92.00000762939453px">Палеозой</td><td id="j||N" class="" style="width:141.25001525878906px">420-360 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">Северные континенты сливаются в один - Лавразию</td><td id="V;Fz" class="" style="width:327.00001525878906px">Вспышка Кимберлитового магматизма. Споровые растения и земноводные.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81b4-811d-c3f2cd0a8ef5"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Карбон</th><td id="yhdL" class="" style="width:92.00000762939453px">Палеозой</td><td id="j||N" class="" style="width:141.25001525878906px">360-300 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">Лавразия с Гондваной постепенно сталкиваются. Появился океан Тетис, закрылся океан Реикум. Сибирь и Балтика столкнулись.</td><td id="V;Fz" class="" style="width:327.00001525878906px">Густая древесная растительность покрывает планету, образовался современный каменный уголь (причины - грибы и микроорганизмы еще не научились перерабатывать лигнин, входящий в состав древесины). Большое содержание кислорода в воздухе (35%) ⇒ меганевры и другие гигантские насекомые. Появление пресмыкающихся.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8121-9632-f6500f8401a9"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Пермь</th><td id="yhdL" class="" style="width:92.00000762939453px">Палеозой</td><td id="j||N" class="" style="width:141.25001525878906px">300-252 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">Образование Пангеи.<br/>Герцинская складчатость (Аппалачи, Куньлунь, Циньлинь, Алашань)</td><td id="V;Fz" class="" style="width:327.00001525878906px">Массовое пермское вымирание. Отложения этого периода найдены преимущественно на территории России (Пермский край, Кировская и Архангельская области). Конец периода связан с наиболее масштабным в истории Земли Пермско-триасовым вымиранием (уничтожено до 90% морской фауны, в том числе трилобиты). Предположительная причина вымирания - извержения вулканов, образовавшие сибирские траппы.<br/>Это единственный крупный период, когда климат на Земле был близок к современному. Впоследствии он долгое время был гораздо жарче (в частности поэтому динозавры так хорошо себя чувствовали)</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81af-8e7d-cb0b7a9d875b"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Триас</th><td id="yhdL" class="" style="width:92.00000762939453px">Мезозой</td><td id="j||N" class="" style="width:141.25001525878906px">252-201 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">Начальная стадия распада Пангеи</td><td id="V;Fz" class="" style="width:327.00001525878906px">Назван по наличию трех слоев в отложениях этого периода в Западной Европе (известняк, песчаник, кейпер) Кислорода в атмосфере меньше, чем сейчас. Появление и развитие динозавров. Выброс значительного количества диоксида углерода в атмосферу ⇒ триасовое вымирание. Появились первые яйцекладущие млекопитающие.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81c0-975c-e635f5076a7f"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Юра</th><td id="yhdL" class="" style="width:92.00000762939453px">Мезозой</td><td id="j||N" class="" style="width:141.25001525878906px">201-146 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">Континент Пангея начал распадаться на отдельные блоки, между ними образовывались мелководные моря.<br/>На этот период пришлась основная часть мезозойской складчатости (Кордильеры, Сихотэ-Алинь, хр.Черского, хр.Верхоянский, хр. Момский, горы Чукотки, полуостров Малакка, южный Тибет).</td><td id="V;Fz" class="" style="width:327.00001525878906px">Расцвет голосеменных, постепенно вытесняющих папоротники. Динозаврики. Появились сумчатые млекопитающие и птицы. Период назван в честь горного массива Юра, находящегося на границе Швейцарии и Франции севернее Женевы.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8153-839d-dcbad547ba01"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Мел</th><td id="yhdL" class="" style="width:92.00000762939453px">Мезозой</td><td id="j||N" class="" style="width:141.25001525878906px">145-66 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">Продолжается процесс раскола материков, Африка удаляется от Южной Америки, Северная Америка разделена Западным и Гудзоновым внутренними морями. Южная Америка, Австралия и Антарктида соединены. Индия+Мадагаскар - единый большой остров.</td><td id="V;Fz" class="" style="width:327.00001525878906px">Климат существенно теплее нынешнего, особенно в раннем меле. Расцвет гигантских ящеров. Появление покрытосеменных (цветковых) растений, что спровоцировало бурное развитие насекомых. Ихтиозавры, плиозавры, стегозавры исчезли примерно 94 млн лет назад, задолго до мел-палеогенового вымирания, во время которого исчезли динозавры(но уцелели птицы), аммониты, белемниты, многие голосеменные.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81b8-b012-c78ab83dd619"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Палеоген (палеоцен)</th><td id="yhdL" class="" style="width:92.00000762939453px">Кайнозой</td><td id="j||N" class="" style="width:141.25001525878906px">65-55 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">Антарктида соединена с Австралией и Южной Америкой.  Части Лавразии периодически соединяются между собой (перешеек Де-Геер, Берингия, Тургайский маршрут). Отступило Западное внутреннее море, разделявшее ранее Северную Америку на Аппалачию и Ларамидию. Образуются Скалистые горы.</td><td id="V;Fz" class="" style="width:327.00001525878906px"> Активное развитие плацентарных и сумчатых млекопитающих. В среднем палеогене - резкое потепление климата на 2-3 градуса из-за активного вулканизма в северной Атлантике ⇒ выброса метана и углерода со дна океана.  Океаны подкислились (до 20% объема океанической воды составляли воды с повышенным содержанием сероводорода (сейчас это 1%, например в придонных областях Чёрного моря)). Развитый лесной покров (до о.Элсмир!), образуются месторождения каменного угля, нефтегазовые</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81d2-b761-e40bfc2bed7f"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Палеоген (эоцен)</th><td id="yhdL" class="" style="width:92.00000762939453px">Кайнозой</td><td id="j||N" class="" style="width:141.25001525878906px">55-33 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">Антарктида отделяется сначала от Австралии, потом от Южной Америки. Кайнозойская складчатость (Образование Гималаев, Альп, Карпат, Загроса, Эльбурса, гор Малой Азии, Анд, значительной части Кордильер, Большого Водораздельного хр., гор и вулканов Тихоокеанского Огненного Кольца, массива Винсон и т.п.).</td><td id="V;Fz" class="" style="width:327.00001525878906px">В начале - максимум глобальной температуры. Климат гораздо теплее, слабо выражена сезонность, разница температур между полюсами и экватором в два раза меньше, чем сейчас. Затем (возможно из-за развития азоллы в Арктическом океане) климат стал холоднее, вечнозеленые леса вытесняются листопадными или травой (саванны и степи еще не получили широкого распространения). Появление современных млекопитающих.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-814c-956a-fdf6c6c2e0df"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Палеоген (олигоцен)</th><td id="yhdL" class="" style="width:92.00000762939453px">Кайнозой</td><td id="j||N" class="" style="width:141.25001525878906px">33-23 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">-</td><td id="V;Fz" class="" style="width:327.00001525878906px">Начался с массового вымирания в силу похолодания климата. Климат стал холоднее и суше, развиваются степи, появляется так называемая индрикотериевая фауна.  Антарктида покрывается ледниками.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8115-b54a-faeafde92e5c"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Неоген (миоцен)</th><td id="yhdL" class="" style="width:92.00000762939453px">Кайнозой</td><td id="j||N" class="" style="width:141.25001525878906px">23-5 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">Закрывается океан Тетис (12-19 млн л.н. Африка соединяется с Евразией), интенсивно образуются Гималаи и Анды. На территории современной Венгрии и окрестностей - Паннонское море, остаток океана Паратетис, раскинувшегося в миоцене от Парижа до Алтая. (Его остаток - оз. Балатон).</td><td id="V;Fz" class="" style="width:327.00001525878906px">Нарушение Среднего миоцена - понижение температур, приведшее к массовому вымиранию и, в конце концов, к оледенению на границе с плейстоценом. Гренландия начала покрываться льдом. Общий предок шимпанзе и человека, остальные человекообразные обезьяны уже отделились</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8103-9a20-f7ddea407ece"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Неоген (плиоцен)</th><td id="yhdL" class="" style="width:92.00000762939453px">Кайнозой</td><td id="j||N" class="" style="width:141.25001525878906px">5-2.5 млн л.н.</td><td id="K`{r" class="" style="width:206.7053680419922px">Исчезновение остатков океана Паратетис. Окончательно сформировался Панамский перешеек.</td><td id="V;Fz" class="" style="width:327.00001525878906px">Начался с мессинского кризиса. Появление и вымирание австралопитеков. Теплый климат. Уровень моря ~на 25 метров выше нынешнего ⇒ ледников меньше. Ледяной щит Гренландии принял вид, близкий к современному.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81d3-ba0f-d8275a79a26d"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Четвертичный (плейстоцен)</th><td id="yhdL" class="" style="width:92.00000762939453px">Кайнозой</td><td id="j||N" class="" style="width:141.25001525878906px">2.5 млн - 11700 лет назад</td><td id="K`{r" class="" style="width:206.7053680419922px">-</td><td id="V;Fz" class="" style="width:327.00001525878906px">Тундростепь, мамонты, шерстистые носороги, пещерные львы, саблезубые тигры, гигантские ленивцы. Человек активно на них охотился, что привело к вымиранию около 65% плейстоценовой мегафауны. В климате - чередование ледниковых периодов и межледниковий (интергляциалов). Уровень моря ниже, чем сейчас, из-за того, что большие объемы воды запасены в покровных ледниках.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8104-9d42-f9b4c5e5d9b0"><th id="^@gs" class="simple-table-header-color simple-table-header" style="width:127.44644165039062px">Четвертичный (голоцен)</th><td id="yhdL" class="" style="width:92.00000762939453px">Кайнозой</td><td id="j||N" class="" style="width:141.25001525878906px">11700 л.н. - настоящее время</td><td id="K`{r" class="" style="width:206.7053680419922px">-</td><td id="V;Fz" class="" style="width:327.00001525878906px">Уровень моря поднялся примерно на 35 метров в следствие таяния ледников. Окончательно исчезли такие представители плейстоценовой мегафауны, как Саблезубые тигры, гигантские ленивцы</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8197-ad0a-d99491713916" class="">В запоминании периодов Фанерозоя (в порядке от самого древнего к современному) может пригодиться следующая присказка: <br/><strong>Каждый Образцовый Студент Должен Курить Папиросы. Ты Юра Мал. Пойди Налей Чаю.</strong></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-819f-9ac5-e484533d1176" class="">(Точками разделены эры)</p></div><div style="display:contents" dir="auto"><hr id="1c73e57c-5871-81d4-b1b7-c2c1d45490d6"/></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-8193-9651-ea5f846d4e43" class="">Массовые вымирания</h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8154-a8f7-db6ba0e2e4ea" class="">На нижеприведённой картинке для каждого периода показано, какой процент существовавших тогда родов морской фауны не дожил до следующего периода. На ней отчётливо видны Пермское (ок. 252 млн. лет назад), Триасово-Юрское (ок. 201 млн л.н.) и Мел-Палеогеновое (ок. 65 млн л.н.) вымирания. Чуть менее отчётливо - Ордовико-Силурийское и Девонское.</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8170-a8e3-c7cd17c660fc" class="image" style="text-align:left"><a href="Untitled%201.png"><img style="width:480.0000305175781px" src="Untitled%201.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818b-8db3-d79deb3a20a0" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8154-be3c-df218b302723" class=""><strong><span style="border-bottom:0.05em solid">Пять основных массовых вымираний:</span></strong></p></div><div style="display:contents" dir="ltr"><table id="1c73e57c-5871-8183-9e07-cc551a674953" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81cb-9856-ebc1d1e76f93"><th id="MNpY" class="simple-table-header-color simple-table-header" style="width:172.5px"><strong>Вымирание</strong></th><th id="\Kyj" class="simple-table-header-color simple-table-header" style="width:224px"><strong>Почему? (Доминирующая гипотеза)</strong></th><th id="JEyp" class="simple-table-header-color simple-table-header" style="width:141.5px"><strong>Когда?</strong></th><th id="JX?E" class="simple-table-header-color simple-table-header" style="width:172.5px"><strong>Кто помер?</strong></th><th id="=heI" class="simple-table-header-color simple-table-header" style="width:172.5px"><strong>Последствия</strong></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8123-8222-dad86d7e4632"><td id="MNpY" class="" style="width:172.5px"><strong>Ордовико-Силурийское</strong></td><td id="\Kyj" class="" style="width:224px">Гондвана передвинулась к Южному Полюсу → Похолодание → Оледенение → Падение уровня океана → Разрушение ареалов обитания в прибрежных водах<br/><br/>ЛИБО<br/><br/>Взрыв гиперновой звезды в опасной близости от Солнечной Системы</td><td id="JEyp" class="" style="width:141.5px">450-440 млн л.н.</td><td id="JX?E" class="" style="width:172.5px">Жизнь на тот момент существовала только в море. Погибло около 60% морских беспозвоночных. Особенно пострадали брахиоподы, двустворчатые моллюски, иглокожие, мшанки, кораллы. Самые известные из вымерших - моллюски ортоконы</td><td id="=heI" class="" style="width:172.5px"></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-811d-9dd1-c09226076507"><td id="MNpY" class="" style="width:172.5px"><strong>Девонское</strong></td><td id="\Kyj" class="" style="width:224px">Обеднение океанических вод кислородом. А вот почему они обеднились - вопрос уже нетривиальный. Основное предположение - у растений появилась развитая корневая система и с её помощью они разрушали верхний слой почвы → оттуда высвобождались ионы → эвтрофикация (~цветение) океанов → обеднение кислородом. ТО  ЕСТЬ, предположительно, во время этого вымирания растения захватили планету :)</td><td id="JEyp" class="" style="width:141.5px">около 370 млн л.н.</td><td id="JX?E" class="" style="width:172.5px">Почти все бесчелюстные, кораллы (рифы полноценно восстановились только в мезозое). Также были затронуты трилобиты, аммониты, брахиоподы</td><td id="=heI" class="" style="width:172.5px">Кислорода в океане стало меньше, что препятствовало гниению отложений на морском дне → Девонские отложения являются важным источником нефти.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-816c-ac40-d8145bbd7329"><td id="MNpY" class="" style="width:172.5px"><strong>Пермское (самое крупное)</strong></td><td id="\Kyj" class="" style="width:224px">Извержения вулканов (Сибирские траппы) → Выброс диоксида серы и диоксида углерода в атмосферу → закисление мирового океана + Повышение глобальных температур.</td><td id="JEyp" class="" style="width:141.5px">около 252 млн л.н.</td><td id="JX?E" class="" style="width:172.5px">Около 90-95% морских видов, около 70% сухопутных.<br/>Самые знаменитые из почивших - трилобиты <br/>:(((</td><td id="=heI" class="" style="width:172.5px">После этого вымирания начали бурно развиваться архозавры, от которых потом произошли динозавры.<br/>Синапсиды (предки млекопитающих), наоборот, были отброшены “на обочину эволюции”. На смену “сидячим” организмам пришли быстрые и проворные.<br/>”Памятником”, напоминающим нам о Сибирских траппах, стало плато Путорана.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-815f-8604-c902b3dcb09b"><td id="MNpY" class="" style="width:172.5px"><strong>Триасово-Юрское (очень быстрое)</strong></td><td id="\Kyj" class="" style="width:224px">Несколько равноправных гипотез (вулканическая, астероидная, высвобождение метана со дна океанов)</td><td id="JEyp" class="" style="width:141.5px">201.3 млн л.н. (очень чётко)</td><td id="JX?E" class="" style="width:172.5px">- Класс конодонты (на тот момент один из самых многочисленных)<br/>- Круротарзы (нединозавроподобные архозавры)<br/>- Терапсиды</td><td id="=heI" class="" style="width:172.5px">Освободилось множество экологических ниш, которые были заполнены динозаврами, что усилило их доминирование </td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8177-b8e0-f4eb11c4be0d"><td id="MNpY" class="" style="width:172.5px"><strong>Мел-Палеогеновое</strong></td><td id="\Kyj" class="" style="width:224px">Основная версия - столкновение Земли с астероидом (предположительно - кратер Чиксулуб на полуострове Юкатан)</td><td id="JEyp" class="" style="width:141.5px">около 66 млн л.н.</td><td id="JX?E" class="" style="width:172.5px">Все нептичьи динозавры, птерозавры, плезиозавры, мозазавры, многие моллюски (самые известные из которых - аммониты)</td><td id="=heI" class="" style="width:172.5px">Освободившиеся экологические ниши заняли млекопитающие и цветковые растения.</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8107-945e-fe1ed8823d11" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-8186-b778-c0a7d00dcb89" class="">Четвертичные оледенения и межледниковья</h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f2-a7e9-e271bf7dcb7c" class=""><em>Примечание: одно и то же оледенение/межледниковье по разные стороны Уральских гор зачастую называется по разному (Два этих названия ниже разделяются плюсиком. Первым идёт Европейское название).</em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c1-af5c-e4db4caf2a3d" class=""><em>Подчеркнутые названия - наиболее часто упоминаемые</em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-811f-9c20-c80f4c086ee8" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8185-a26e-e2fef4f2acb9" class="bulleted-list"><li style="list-style-type:disc">Ликовское оледенение (около 1 млн лет назад)<div style="display:contents" dir="auto"><p id="1c73e57c-5871-81d0-b24d-ed27ce2ba48b" class="">     Акуловское межледниковье</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8138-a108-c65f80c37344" class="bulleted-list"><li style="list-style-type:disc">Сетуньское + Мансийское оледенение (750 тысяч лет назад. Сколь-нибудь точные границы распространения не установлены.)<div style="display:contents" dir="auto"><p id="1c73e57c-5871-8170-8e0f-def929991cbc" class="">     Окатовское межледниковье</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81f3-bb86-ccdbbb8d948e" class="bulleted-list"><li style="list-style-type:disc"><span style="border-bottom:0.05em solid">Донское</span> + Раннешайтанское оледенение (650 тысяч лет назад)<div style="display:contents" dir="auto"><p id="1c73e57c-5871-811d-bce8-c8b2de5a104a" class="">     Мучкапское межледниковье</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81a3-92af-f9005b928dc6" class="bulleted-list"><li style="list-style-type:disc"><span style="border-bottom:0.05em solid">Окское </span>+ Позднешайтанское оледенение (450 тысяч лет назад)<div style="display:contents" dir="auto"><p id="1c73e57c-5871-8165-aad6-dcfed079ec6b" class="">     Лихвинское + Тобольское межледниковья</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8162-b9ff-c6b78e3386ec" class="bulleted-list"><li style="list-style-type:disc"><span style="border-bottom:0.05em solid">Печорское</span> оледенение (270 тысяч лет назад. Центр - на Новой Земле + Полярном Урале)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81c7-833d-c55c7ff0d6ee" class="bulleted-list"><li style="list-style-type:disc"><span style="border-bottom:0.05em solid">Днепровское</span> + Самаровское оледенение (180 тысяч лет назад. Центр - на Новой Земле и Полярном Урале)<div style="display:contents" dir="auto"><p id="1c73e57c-5871-81b0-afc3-d642bd85deb0" class="">     Одинцовское + Ширтинское межледниковья</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81b3-85d4-f94cb97c5ee3" class="bulleted-list"><li style="list-style-type:disc"><span style="border-bottom:0.05em solid">Московское </span>+ Тазовское оледенение (150 тысяч лет назад. Центр сместился к западу относительно предыдущих оледенений - почтит до гор Скандинавии)<div style="display:contents" dir="auto"><p id="1c73e57c-5871-8179-ae8e-f4a2bf3fb633" class="">    Микулинское + Казанцевское межледниковье</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8168-b06e-e76d6a3d7e74" class="bulleted-list"><li style="list-style-type:disc"><span style="border-bottom:0.05em solid">Валдайское (Осташковское)</span> + Ермаковское/Сартанское/Зырянское оледенение (50000-11700 лет назад)</li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
